@@ -5,7 +5,9 @@ const app = express();
 app.use(express.json());
 
 app.get("/", (req, res) => {
-  res.send("Welcome to a basic Express + MongoDB app");
+  res.send(
+    "Welcome to a basic Express + MongoDB app. This app is just a users manager, where you can Create, Read, Update and Delete data",
+  );
 });
 
 mongoose
