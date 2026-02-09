@@ -1,0 +1,19 @@
+const express = require("express");
+const mongoose = require("mongoose");
+const app = express();
+
+app.use(express.json());
+
+app.get("/", (req, res) => {
+  res.send("Welcome to a basic Express + MongoDB app");
+});
+
+mongoose
+  .connect(
+    "mongodb+srv://admin:12345@cluster0.ppapupa.mongodb.net/?appName=Cluster0",
+  )
+  .then(() => {
+    console.log("Database connect");
+    app.listen(3000, () => console.log("Running on http://localhost:3000"));
+  })
+  .catch(() => console.error("Connection failed!"));
